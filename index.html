@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro de Reclamaciones Virtual · WAACESORIOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">WAAC<em>E</em>SORIOS</span>
+      <span class="brand-tag">Libro de Reclamaciones Virtual</span>
+    </div>
+    <h1>Cuéntanos qué salió mal.</h1>
+    <p class="lead">Este es el canal oficial para registrar un reclamo o una queja sobre tu compra o la atención recibida. Tu reporte queda numerado y con constancia inmediata.</p>
+    <div class="legal-chip"><span class="dot"></span>Conforme a la Ley N.° 29571 y el D.S. N.° 011-2011-PCM</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="infogrid">
+    <div class="info-card">
+      <div class="eyebrow">¿Reclamo?</div>
+      <p>Disconformidad con un producto o servicio adquirido: algo llegó mal, no funciona, o no es lo que compraste.</p>
+    </div>
+    <div class="info-card">
+      <div class="eyebrow">¿Queja?</div>
+      <p>Disconformidad con la atención recibida, sin estar relacionada directamente al producto o servicio.</p>
+    </div>
+  </div>
+
+  <form id="formSection">
+
+    <section class="block">
+      <div class="block-head">
+        <span class="block-num">01</span>
+        <h2>Tipo de reporte</h2>
+      </div>
+      <div class="type-toggle">
+        <label class="type-opt" id="optReclamo">
+          <input type="radio" name="tipo" value="Reclamo" required onclick="markActive('optReclamo','optQueja')">
+          <strong>Reclamo</strong>
+          <span>Sobre un producto o servicio comprado.</span>
+        </label>
+        <label class="type-opt" id="optQueja">
+          <input type="radio" name="tipo" value="Queja" onclick="markActive('optQueja','optReclamo')">
+          <strong>Queja</strong>
+          <span>Sobre la atención recibida.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="block-num">02</span>
+        <h2>Identificación del proveedor</h2>
+        <span class="hint">Datos fijos del establecimiento</span>
+      </div>
+      <div class="provider-card">
+        <div class="provider-item"><div class="label">Razón social</div><div class="val">WAACESORIOS</div></div>
+      
+        <div class="provider-item"><div class="label">Sitio</div><div class="val">Canal virtual</div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="block-num">03</span>
+        <h2>Tus datos</h2>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Nombres y apellidos</label>
+          <input type="text" id="nombre" required>
+        </div>
+        <div class="field">
+          <label>DNI / Carné de extranjería</label>
+          <input type="text" id="documento" required>
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="correo" required>
+        </div>
+        <div class="field">
+          <label>Teléfono <span class="opt">(opcional)</span></label>
+          <input type="tel" id="telefono">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>Domicilio</label>
+          <input type="text" id="domicilio">
+        </div>
+      </div>
+      <div class="field">
+        <label>¿Eres menor de edad?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="menor" value="Sí" onclick="toggleTutor(true)"> Sí</label>
+          <label><input type="radio" name="menor" value="No" checked onclick="toggleTutor(false)"> No</label>
+        </div>
+      </div>
+      <div class="field consumer-fixed" id="tutorField">
+        <label>Nombre del padre, madre o tutor</label>
+        <input type="text" id="tutor">
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="block-num">04</span>
+        <h2>El producto o servicio</h2>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>¿Qué adquiriste?</label>
+          <div class="radio-row" style="padding-top:0;padding-bottom:8px;">
+            <label><input type="radio" name="bien" value="Producto" checked> Producto</label>
+            <label><input type="radio" name="bien" value="Servicio"> Servicio</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>N.° de pedido o comprobante <span class="opt">(opcional)</span></label>
+          <input type="text" id="comprobante">
+        </div>
+        <div class="field">
+          <label>Monto reclamado (S/) <span class="opt">(opcional)</span></label>
+          <input type="number" step="0.01" id="monto">
+        </div>
+        <div class="field">
+          <label>Fecha de la compra <span class="opt">(opcional)</span></label>
+          <input type="date" id="fechaCompra">
+        </div>
+      </div>
+      <div class="field">
+        <label>Describe el producto o servicio</label>
+        <textarea id="descripcionBien" placeholder="Ej: audífonos inalámbricos modelo X, comprados en la tienda virtual."></textarea>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <span class="block-num">05</span>
+        <h2>Detalle</h2>
+      </div>
+      <div class="field">
+        <label>Cuéntanos qué pasó</label>
+        <textarea id="detalle" required placeholder="Describe con el mayor detalle posible lo ocurrido."></textarea>
+      </div>
+      <div class="field">
+        <label>¿Qué esperas que hagamos?</label>
+        <textarea id="pedido" placeholder="Ej: cambio del producto, devolución del dinero, reparación, una disculpa, etc."></textarea>
+      </div>
+    </section>
+
+    <div class="submit-row">
+      <button type="submit" class="primary">Registrar reclamación</button>
+      <span class="submit-note">Recibirás un número de seguimiento al enviar este formulario.</span>
+    </div>
+  </form>
+
+  <div id="confirmation">
+    <div class="ticket">
+      <div class="ticket-top">
+        <div>
+          <h3>Reclamación registrada</h3>
+          <p id="tkSummary">—</p>
+        </div>
+        <div class="seal">
+          <small>WAAC.</small>
+          <strong id="tkSeal">0000</strong>
+          <small>PERÚ</small>
+        </div>
+      </div>
+      <div class="ticket-body">
+        <div class="row"><span class="k">N.° de reclamación</span><span class="v" id="tkCode">—</span></div>
+        <div class="row"><span class="k">Fecha de registro</span><span class="v" id="tkDate">—</span></div>
+        <div class="row"><span class="k">Tipo</span><span class="v" id="tkTipo">—</span></div>
+        <div class="row"><span class="k">Registrado por</span><span class="v" id="tkNombre">—</span></div>
+        <div class="row"><span class="k">Plazo de respuesta</span><span class="v">1 mes habiles</span></div>
+        <span class="ticket-status">● Enviado a WAACESORIOS</span>
+        <div class="ticket-actions">
+          <button type="button" class="ghost" onclick="window.print()">Descargar / imprimir constancia</button>
+          <button type="button" class="ghost" onclick="resetForm()">Registrar otra reclamación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Plazo de respuesta:</strong> WAACESORIOS dará respuesta a tu reclamo o queja en un plazo de 1 mes hábil, pudiendo ampliarse de manera excepcional y comunicada al consumidor.</p>
+    <p>El registro de una reclamación en este libro virtual no impide acudir a otros medios de solución de controversias, ni es un requisito previo para presentar una denuncia ante el INDECOPI.</p>
+    <p><strong>Base legal:</strong> Ley N.° 29571 — Código de Protección y Defensa del Consumidor · Decreto Supremo N.° 011-2011-PCM — Reglamento del Libro de Reclamaciones.</p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
